@@ -53,6 +53,8 @@ dsh plugin --profile web list
 
 `dsh plugin --profile web list` must show `context-mode`. Inside DSH, `ctx_doctor` prints `agent dsh`. Doctor reads the profile `package.json` and checks that `context-mode` is a dependency, is listed in `dsh.profile.bundles`, and that the installed package carries its `dsh.bundle.patch` file. When a check fails, it prints the fix: `dsh plugin --profile web add context-mode`.
 
+Inside DSH, the plugin reads the active profile from DSH's `profileContext` service, so `ctx_doctor` checks the profile that loaded it (for example `desktop`). The `context-mode doctor` CLI runs outside DSH and defaults to `web`; set `DSH_PROFILE=desktop` when checking another profile from a shell.
+
 ## Remove
 
 ```sh

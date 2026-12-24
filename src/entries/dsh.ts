@@ -37,6 +37,7 @@ export interface DshContext {
   systemPrompt?: { section(section: { name: string; order: number; text: string; interpolate?: boolean }): () => void };
   skills?: { register(skill: DshSkillDefinition): () => void };
   inject?(services: string[], callback: (ctx: DshContext) => void): void;
+  get?(name: string): unknown;
   on?(event: string, listener: (...args: any[]) => unknown, options?: { global?: boolean; prepend?: boolean }): void;
   effect?(callback: () => (() => void) | void, label?: string): void;
   logger?: { warn?(message: string, ...args: unknown[]): void };
@@ -166,6 +167,19 @@ export const name = "context-mode";
 export const inject = ["tools"];
 
 export function apply(ctx: DshContext): void {
+  // DSH publishes the booted profile on the profileContext service. Doctor and upgrade read DSH_PROFILE/DSH_HOME from
+  // process.env, so mirror the active profile there when the user has not set an override (desktop profile, not web).
+  try {
+    const profileContext = ctx.get?.("profileContext") as { name?: unknown; home?: unknown } | undefined;
+    if (typeof profileContext?.name === "string" && profileContext.name !== "" && (process.env.DSH_PROFILE === undefined || process.env.DSH_PROFILE === "")) {
+      process.env.DSH_PROFILE = profileContext.name;
+    }
+    if (typeof profileContext?.home === "string" && profileContext.home !== "" && (process.env.DSH_HOME === undefined || process.env.DSH_HOME === "")) {
+      process.env.DSH_HOME = profileContext.home;
+    }
+  } catch {
+    // No profileContext service (older DSH or a test ctx): keep the documented DSH_PROFILE default.
+  }
   const env = process.env;
   const journal = ownJournal();
   let dbs = hookDbs();

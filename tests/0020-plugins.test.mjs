@@ -1769,7 +1769,7 @@ describe("ADR-0020 plugins", () => {
       rmSync(root, { recursive: true, force: true, maxRetries: 3 });
     });
 
-    function fakeDsh() {
+    function fakeDsh(profileContext) {
       const tools = new Map();
       const listeners = new Map();
       const sections = [];
@@ -1780,6 +1780,7 @@ describe("ADR-0020 plugins", () => {
         systemPrompt: { section(section) { sections.push(section); return () => {}; } },
         skills: { register(skill) { skills.push(skill); return () => {}; } },
         inject(_services, callback) { callback(ctx); },
+        get(name) { return name === "profileContext" ? profileContext : undefined; },
         on(event, fn, options) {
           const list = listeners.get(event) ?? [];
           list.push({ fn, options });
@@ -1822,6 +1823,29 @@ describe("ADR-0020 plugins", () => {
         walk(tool.parameters);
       }
       for (const dispose of f.disposers) dispose();
+    });
+
+    test("profileContext sets DSH_PROFILE and DSH_HOME when unset, and respects explicit overrides", () => {
+      const saved = { profile: process.env.DSH_PROFILE, home: process.env.DSH_HOME };
+      try {
+        delete process.env.DSH_PROFILE;
+        delete process.env.DSH_HOME;
+        const f = fakeDsh({ name: "desktop", home: "/tmp/dsh-home" });
+        dshEntry.apply(f.ctx);
+        assert.equal(process.env.DSH_PROFILE, "desktop");
+        assert.equal(process.env.DSH_HOME, "/tmp/dsh-home");
+        for (const dispose of f.disposers) dispose();
+        process.env.DSH_PROFILE = "custom";
+        process.env.DSH_HOME = "/custom";
+        const g = fakeDsh({ name: "desktop", home: "/tmp/dsh-home" });
+        dshEntry.apply(g.ctx);
+        assert.equal(process.env.DSH_PROFILE, "custom");
+        assert.equal(process.env.DSH_HOME, "/custom");
+        for (const dispose of g.disposers) dispose();
+      } finally {
+        if (saved.profile === undefined) delete process.env.DSH_PROFILE; else process.env.DSH_PROFILE = saved.profile;
+        if (saved.home === undefined) delete process.env.DSH_HOME; else process.env.DSH_HOME = saved.home;
+      }
     });
 
     test("toDshSchema drops unsupported keywords, simplifies nullable anyOf and keeps oneOf for real branches", () => {

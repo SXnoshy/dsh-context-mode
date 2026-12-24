@@ -29,7 +29,7 @@
    - Install: `dsh plugin --profile web add context-mode`.
    - Update: `dsh plugin --profile web update context-mode`.
    - Remove: `dsh plugin --profile web remove context-mode`.
-   - `DSH_PROFILE` selects another profile; `DSH_HOME` moves the DSH home. Doctor D3 reads the profile `package.json` (dependency, `dsh.profile.bundles`, installed package `dsh.bundle.patch`) and prints the native install command on a FAIL.
+   - `DSH_PROFILE` selects another profile; `DSH_HOME` moves the DSH home. Inside DSH, the plugin mirrors the booted profile from DSH's `profileContext` service into `DSH_PROFILE`/`DSH_HOME` when the user has not set an override, so `ctx_doctor` checks the profile that loaded it (for example `desktop`). The CLI doctor defaults to `web`. Doctor D3 reads the profile `package.json` (dependency, `dsh.profile.bundles`, installed package `dsh.bundle.patch`) and prints the native install command on a FAIL.
 5. **Docs and tests.** `docs/install/dsh.md`, the README install block, the install guide, PRD, TECH-SPEC, module docs, ADR-0023 and DEVIATIONS name DSH as the 12th agent. Tests cover the adapter, the entry, setup/doctor, the hook round trip, the fuzz host table and the release reach table.
 
 ## Consequences
