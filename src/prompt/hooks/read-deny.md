@@ -1,0 +1,1 @@
+context-mode: {size} B file, over the one-read limit. Call ctx_execute({language:"shell",code:"cat \"$CTX_FILE\"",file:"{path}"})

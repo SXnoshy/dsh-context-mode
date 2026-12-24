@@ -1,0 +1,27 @@
+{
+  "host": "dsh",
+  "source": "DeepSeek Harness 0.3.0-rc.3 Cordis plugin events (tools/pre-execute deny reason, tools/post-execute content replace, agent/pre-step notice messages). The plugin runs in process (src/entries/dsh.ts): plain stdout becomes the deny reason, the replaced content or the injected notice; exit 2 blocks the tool call.",
+  "stdout": "text",
+  "output": {
+    "PreToolUse": {
+      "type": "string",
+      "description": "plain text read by src/entries/dsh.ts"
+    },
+    "PostToolUse": {
+      "type": "string",
+      "description": "plain text read by src/entries/dsh.ts"
+    },
+    "UserPromptSubmit": {
+      "type": "string",
+      "description": "plain text read by src/entries/dsh.ts"
+    },
+    "SessionStart": {
+      "type": "string",
+      "description": "plain text read by src/entries/dsh.ts"
+    },
+    "PreCompact": {
+      "type": "string",
+      "description": "plain text read by src/entries/dsh.ts"
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "context-mode",
+  "version": "2.2.24",
+  "description": "Context window saver for 12 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
+  "author": {
+    "name": "Mert Koseoglu",
+    "url": "https://github.com/mksglu"
+  },
+  "homepage": "https://github.com/mksglu/context-mode#readme",
+  "repository": "https://github.com/mksglu/context-mode",
+  "license": "Elastic-2.0",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "qwen-code",
+    "copilot-cli",
+    "vscode",
+    "opencode",
+    "pi",
+    "kiro",
+    "zcode",
+    "omp",
+    "dsh",
+    "deepseek-harness",
+    "mcp",
+    "context-window",
+    "sandbox",
+    "fts5",
+    "pi-package"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "context-mode",
+    "shortDescription": "Local context window saver: FTS5 search and sandboxed execution",
+    "developerName": "Mert Koseoglu",
+    "category": "Productivity"
+  }
+}

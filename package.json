@@ -1,0 +1,62 @@
+{
+  "name": "context-mode",
+  "version": "2.2.24",
+  "type": "module",
+  "description": "Context window saver for 12 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
+  "author": "Mert Koseoglu",
+  "license": "Elastic-2.0",
+  "keywords": [
+    "claude-code",
+    "codex",
+    "gemini-cli",
+    "qwen-code",
+    "copilot-cli",
+    "vscode",
+    "opencode",
+    "pi",
+    "kiro",
+    "zcode",
+    "omp",
+    "dsh",
+    "deepseek-harness",
+    "mcp",
+    "context-window",
+    "sandbox",
+    "fts5",
+    "pi-package"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mksglu/context-mode.git"
+  },
+  "homepage": "https://github.com/mksglu/context-mode#readme",
+  "bugs": {
+    "url": "https://github.com/mksglu/context-mode/issues"
+  },
+  "scripts": {
+    "build": "node scripts/v1-upgrade-stop.mjs",
+    "build:release": "node build/build.mjs --out release-out",
+    "typecheck": "tsc --noEmit",
+    "gate": "node scripts/gate.mjs",
+    "e2e": "node e2e/cases/run.mjs"
+  },
+  "devDependencies": {
+    "@clack/prompts": "^1.0.1",
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "@modelcontextprotocol/server": "2.3.1",
+    "@types/node": "^22.19.11",
+    "esbuild": "0.24.0",
+    "htmlparser2": "^12.0.0",
+    "toml-eslint-parser": "1.0.3",
+    "typescript": "^5.7.0",
+    "zod": "^4.6.7"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

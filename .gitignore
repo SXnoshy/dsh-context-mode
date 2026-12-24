@@ -1,0 +1,42 @@
+node_modules/
+# v1 tsc outDir; v2 build scripts in build/ are tracked (impl/13 §2)
+/build/*
+!/build/build.mjs
+!/build/check-readme.mjs
+!/build/check-secrets.mjs
+!/build/check-prompt-static.mjs
+!/build/check-install-docs.mjs
+!/build/check-removed.mjs
+!/build/hash.mjs
+!/build/manifests.ts
+!/build/main-tree.mjs
+!/build/readme-agents.mjs
+!/build/readme-links.mjs
+!/build/readme.mjs
+!/build/readme-stats.mjs
+!/build/npm-downloads.mjs
+# v2 build output and the prompt file build.mjs generates and deletes (impl/13 §2.2)
+release-out/
+src/prompt/_generated.ts
+packages/*/dist/
+*.tsbuildinfo
+.DS_Store
+/tmp/
+tmp.*/
+*.db
+package-lock.json
+gh-cli-cache/
+tasks/
+.playwright-mcp/
+AGENTS.md
+context-mode-guidance-*/
+.claude/worktrees/
+
+# .mcp.json is local-only: a contributor's dev file at the repo root. End users get MCP from the plugin manifests
+# (.claude-plugin/plugin.json and the per-host files setup writes), so a tracked one could only drift (#253, #531).
+.mcp.json
+.claude-worktrees/
+.vibetree/
+.cw/
+/.cocoindex_code/
+/.kilo/
