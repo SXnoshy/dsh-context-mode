@@ -1,12 +1,13 @@
 dsh-context-mode
 ================
 
-This repository is a DeepSeek Harness (DSH) adaptation of context-mode:
+This repository adds native DeepSeek Harness (DSH) support to context-mode:
 
   Upstream: https://github.com/mksglu/context-mode
   Copyright 2026 Mert Koseoglu
   License: Elastic License 2.0 (see LICENSE)
 
 The upstream LICENSE and copyright notices are retained. Modifications in this
-repository add the DSH adapter, the in-process Cordis plugin (cordis.patch.yml
-and dsh/index.js), DSH setup/doctor support, DSH documentation, and tests.
+repository add native DSH support: the DSH adapter, the in-process Cordis plugin
+(cordis.patch.yml and dsh/index.js), DSH setup/doctor support, DSH documentation,
+and tests.

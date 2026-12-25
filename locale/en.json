@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "dsh-context-mode",
-    "description": "context-mode adapted for DeepSeek Harness (DSH): keeps tool output out of the context window with FTS5 search, session continuity, 9 ctx_* tools and 3 command skills."
+    "description": "context-mode with native DeepSeek Harness (DSH) support: keeps the 12-agent support and adds 9 ctx_* tools, automatic output compression, FTS5 search, session continuity and 3 command skills for DSH."
   }
 }

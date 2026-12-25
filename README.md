@@ -19,9 +19,9 @@ Agents installing this repo: read [install.md](install.md).
 
 ## 项目简介 / About
 
-**中文（优先）：** `dsh-context-mode` 是 `context-mode` 的 DeepSeek Harness（DSH）适配版，只做 DSH 适配：把 `context-mode` 的 9 个 `ctx_*` 工具、自动压缩与 FTS5 索引、会话续接和 3 个命令技能接入 DSH。安装见 [DeepSeek Harness 安装块](#install-dsh) 或 `docs/install/dsh.md`。上游项目为 `mksglu/context-mode`，版权归 Mert Koseoglu，按 Elastic License 2.0 使用，详见 `NOTICE`。
+**中文（优先）：** `dsh-context-mode` 在原有 `context-mode` 项目基础上添加了对 DeepSeek Harness（DSH）的原生适配：保留原有 12 个 agent 支持，并新增 DSH 的 9 个 `ctx_*` 工具、自动压缩与 FTS5 索引、会话续接和 3 个命令技能。安装见 [DeepSeek Harness 安装块](#install-dsh) 或 `docs/install/dsh.md`。上游项目为 `mksglu/context-mode`，版权归 Mert Koseoglu，按 Elastic License 2.0 使用，详见 `NOTICE`。
 
-**English:** `dsh-context-mode` is the DeepSeek Harness (DSH) adaptation of `context-mode`. It adds the 9 `ctx_*` tools, automatic output compression and FTS5 indexing, session continuity, and the 3 command skills to DSH. See the [DeepSeek Harness install block](#install-dsh) or `docs/install/dsh.md`. Upstream `context-mode` is by Mert Koseoglu, Copyright 2026, under the Elastic License 2.0; see `NOTICE`.
+**English:** `dsh-context-mode` adds native DeepSeek Harness (DSH) support on top of the original `context-mode` project: it keeps the existing 12-agent support and adds the 9 `ctx_*` tools, automatic output compression and FTS5 indexing, session continuity, and the 3 command skills for DSH. See the [DeepSeek Harness install block](#install-dsh) or `docs/install/dsh.md`. Upstream `context-mode` is by Mert Koseoglu, Copyright 2026, under the Elastic License 2.0; see `NOTICE`.
 
 ## Why
 
@@ -689,7 +689,7 @@ The license keeps three uses for the licensor:
 3. Changing, removing or hiding the licensor's license, copyright or other notices.
 
 We chose ELv2 so the source stays open to all and the hosted service stays with the project.
-This repository is a DSH adaptation of `context-mode`, Copyright 2026 Mert Koseoglu, used under the Elastic License 2.0. The upstream LICENSE and copyright notices stay in place; see `NOTICE` for the modification notice.
+This repository adds native DSH support to `context-mode`, Copyright 2026 Mert Koseoglu, used under the Elastic License 2.0. The upstream LICENSE and copyright notices stay in place; see `NOTICE` for the modification notice.
 ## Community
 
 Report a defect on [Discord](https://discord.gg/DCN9jUgN5v) with the full `/ctx-doctor` report, and send ideas there too. The maintainer writes every change; [CONTRIBUTING.md](CONTRIBUTING.md) shows how an agent files an issue.

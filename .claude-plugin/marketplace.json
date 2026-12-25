@@ -13,7 +13,7 @@
       "description": "Context window saver for 12 coding agents. Local and free: sandboxed code execution, FTS5 search, session continuity.",
       "name": "context-mode",
       "source": "./plugins/claude-code",
-      "version": "2.2.24-dsh.3",
+      "version": "2.2.24-dsh.4",
       "keywords": [
         "claude-code",
         "codex",
@@ -37,7 +37,7 @@
     }
   ],
   "metadata": {
-    "version": "2.2.24-dsh.3"
+    "version": "2.2.24-dsh.4"
   },
-  "version": "2.2.24-dsh.3"
+  "version": "2.2.24-dsh.4"
 }
