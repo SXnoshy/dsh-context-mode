@@ -1,4 +1,4 @@
-# Context Mode
+# `dsh-context-mode`
 
 **A free, local plugin for 12 coding agents. It keeps tool output out of your agent's context window and keeps all usage data on your machine. The plugin is free forever.**
 
@@ -16,6 +16,12 @@ Agents installing this repo: read [install.md](install.md).
 </picture>
 
 **Contents:** [Why](#why) · [Adoption](#adoption-stars-and-npm-downloads) · [Install](#install) · [Try it](#try-it) · [Use cases](#use-cases) · [Benchmarks](#benchmarks) · [How it works](#how-it-works) · [Tools](#tools) · [Security and privacy](#security-and-privacy) · [Context Mode Gateway](#context-mode-gateway) · [License](#license) · [Community](#community)
+
+## 项目简介 / About
+
+**中文（优先）：** `dsh-context-mode` 是 `context-mode` 的 DeepSeek Harness（DSH）适配版，只做 DSH 适配：把 `context-mode` 的 9 个 `ctx_*` 工具、自动压缩与 FTS5 索引、会话续接和 3 个命令技能接入 DSH。安装见 [DeepSeek Harness 安装块](#install-dsh) 或 `docs/install/dsh.md`。上游项目为 `mksglu/context-mode`，版权归 Mert Koseoglu，按 Elastic License 2.0 使用，详见 `NOTICE`。
+
+**English:** `dsh-context-mode` is the DeepSeek Harness (DSH) adaptation of `context-mode`. It adds the 9 `ctx_*` tools, automatic output compression and FTS5 indexing, session continuity, and the 3 command skills to DSH. See the [DeepSeek Harness install block](#install-dsh) or `docs/install/dsh.md`. Upstream `context-mode` is by Mert Koseoglu, Copyright 2026, under the Elastic License 2.0; see `NOTICE`.
 
 ## Why
 
@@ -357,11 +363,9 @@ Run the stats skill right after a prompt. Each agent uses its own command; the s
 | ZCode | `Call ctx_stats and show me the report.` |
 
 The first lines of a real report, after the JSON prompt above ran as one `ctx_execute` call:
-
 ```text
 context-mode stats
 ────────────────────────────────────────────────────────────────────────────────
-
 This session · 1 call · <1m active
   1015.5 KB became 3.7 KB: 1011.8 KB kept out (99.6%)
   Without context-mode |████████████████████████████████████████|  1015.5 KB
@@ -369,9 +373,7 @@ This session · 1 call · <1m active
   about 259K tokens kept out, 1.3 times a 200K window
 ```
 Captured 2026-11-03 with 2.0.0-next.35: `release-out/server.mjs` over MCP in a temp HOME.
-
 Next, the same numbers for 20 real tools, in [Use cases](#use-cases).
-
 ## Use cases
 
 Real tool output from public projects, run through Context Mode. Bench of 2026-11-01 on 2.0.0-next.23 (commit 16a4bcc5), median of 5 runs.
@@ -401,13 +403,10 @@ Real tool output from public projects, run through Context Mode. Bench of 2026-1
 
 Source: [bench/results/2026-11-01-darwin-arm64.json](bench/results/2026-11-01-darwin-arm64.json), one row per line; [SOURCE.md](bench/fixtures/data/SOURCE.md) names where each input comes from.
 Click a task to open its case: the command, the input file with its sha256, and the run command, so you can run the same row on your machine.
-
 The agent gets the part it asks for. The full output stays in the local index, and `ctx_search` reads it back.
 Rows with a command run in the [sandbox](https://contextmode.ai/docs/engine/sandbox?utm_source=github&utm_medium=readme&utm_content=usecases); the agent then finds the rest with [search](https://contextmode.ai/docs/engine/search?utm_source=github&utm_medium=readme&utm_content=usecases).
 The Context7 row has 6,917 B of raw output, under the 10 KB line of the headline rule, so the headline leaves it out.
-
 Next, how the bench counts these bytes, in [Benchmarks](#benchmarks).
-
 ## Benchmarks
 
 <picture>
@@ -439,9 +438,7 @@ Method, data files and rerun steps: [Benchmarks guide](https://contextmode.ai/do
 </picture>
 
 Say you debug a slow test all afternoon. The agent reads files, runs the suite and fetches docs, and each result goes into the context window. When the window is full, the host compacts it, and from then on the agent sees a short summary plus your next message.
-
 Context Mode keeps the full output of each large tool call in `context.db` on your machine and gives the agent a small reply. At compaction, a snapshot of at most 2,048 B keeps the session state. After the compaction, the agent calls `ctx_resume` to read that snapshot back and `ctx_search` to find any earlier output by keyword.
-
 In the bench, a scripted session of 40 tool outputs and one compaction made a 442,893 B transcript, and the `ctx_resume` block that brought the agent back was 2,019 B (row `e-long-session` in the bench file; [open the case](bench/e-continuity/README.md#e-long-session)).
 In the same bench, one large log of 666,796 B put 3,380 B into the context, and the full log stayed in the index for `ctx_search` (row `d-synth-1m`; [open the case](bench/d-externalize/README.md#d-synth-1m)).
 How the snapshot picks what to keep: the [Long sessions guide](https://contextmode.ai/docs/engine/long-sessions?utm_source=github&utm_medium=readme&utm_content=longer-sessions) and [ADR-0009](docs/architecture/adr/0009-compaction-and-memory.md).
@@ -457,9 +454,7 @@ Median of 5 runs, bench of 2026-11-01.
 | `ctx_index`, 3 real files, 625,649 B | 150 ms per MB |
 
 Source: rows `g-hook-kiro` to `g-hook-claude-code`, `g-search-latency` and `g-index-per-mb` of [the bench file](bench/results/2026-11-01-darwin-arm64.md), with every agent and query. The [overhead cases](bench/g-overhead/README.md) show how each one runs.
-
 Next, what happens inside one tool call, in [How it works](#how-it-works).
-
 ## How it works
 
 <picture>
@@ -552,9 +547,7 @@ One tool call, in time order, from the install to a hook error.
    ```
 10. **The database.** Each project has one `context.db` under `~/.context-mode`, in Node's built-in `node:sqlite`. The database runs in WAL mode and runs a PASSIVE checkpoint on close. A new database gets built under a temp name and moves into place in one atomic step, and the busy timeout is `DB_TIMEOUT_MS` (5,000 ms) ([db.ts](src/core/store/db.ts)).
 11. **A hook error.** A hook always ends with exit 0. On any error it gives the host's allow reply and writes one log line to `~/.context-mode/hook-errors.log`, so your agent keeps working. A spawned hook has `HOOK_TIMEOUT_MS` (5,000 ms) ([fallback.ts](src/core/hooks/fallback.ts)).
-
 Every number with its reason: [How it works](docs/how-it-works.md). The rules the hook follows: [ADR-0008](docs/architecture/adr/0008-enforcement-rewrite-and-cap.md). Next, the [Tools](#tools) the agent calls.
-
 ## Tools
 
 | Tool | What it does |
@@ -570,17 +563,13 @@ Every number with its reason: [How it works](docs/how-it-works.md). The rules th
 | `ctx_purge` | Deletes indexed data by session, source or project |
 
 Three more real calls, from the same live run of Context Mode 2.0.0-next.36 on 2026-11-03 ([calls.json](bench/evidence/terminal-calls-2026-11-03/calls.json)).
-
 `ctx_stats`: the agent gets 3,097 B, the first line is the summary.
-
 ```text
 ⏺ context-mode - ctx_stats (MCP)()
   ⎿  ctx_stats: 82.5% kept out all-time, 82.5% this session.
      … +59 lines (ctrl+o to expand)
 ```
-
 `ctx_doctor` after `context-mode setup --agents claude-code`: 862 B, one row per check.
-
 ```text
 ⏺ context-mode - ctx_doctor (MCP)()
   ⎿  Environment: context-mode 2.0.0-next.36 (8facf27), agent claude-code 0 (client r20-live)
@@ -591,18 +580,13 @@ Three more real calls, from the same live run of Context Mode 2.0.0-next.36 on 2
      | D2 node | PASS | ok |  |
      … +11 lines (ctrl+o to expand)
 ```
-
 `ctx_purge` deletes one source: 66 B.
-
 ```text
 ⏺ context-mode - ctx_purge (MCP)(source: "how-it-works.md")
   ⎿  ctx_purge: deleted 18 rows (scope: source). This cannot be undone.
 ```
-
 Full reference: [Tools](https://contextmode.ai/docs/engine/tools?utm_source=github&utm_medium=readme&utm_content=tools).
-
 Commands in the agent: `/ctx-stats` shows the `ctx_stats` result, `/ctx-doctor` runs `ctx_doctor` (send its report with a defect report), and `/ctx-upgrade` runs `ctx_upgrade`, then `ctx_doctor`.
-
 ## Security and privacy
 
 - The plugin keeps all its data on your machine, one database per project in `~/.context-mode`, and `ctx_purge` deletes it by session (its events and what it indexed), source or project. Read the [Security guide](https://contextmode.ai/docs/engine/security?utm_source=github&utm_medium=readme&utm_content=security).
@@ -622,7 +606,6 @@ Code from `ctx_execute` runs on your host as your user, with your files, your ne
 In OpenCode, its own permission rules check each contextmode tool call. In Claude Code, the Bash deny and ask rules of your settings files also apply to `ctx_execute` and `ctx_batch`: to each shell command, and to a command written anywhere in code of another language or in inline interpreter code such as python -c, as a string or a quoted argument list, for example os.system('git push') or subprocess.run(["sudo", "id"]). They match the code text your agent sends. A command the code builds while it runs, by joining or decoding strings, stays outside that text, and your operating system decides which files the code can open. The Read deny and ask rules, read as Claude Code reads them (Read(.env) matches .env at any depth), apply to the file of ctx_execute and the path of ctx_index, and a folder given to ctx_index skips each file they cover.
 When one Claude Code settings file fails to parse, the rules of the other files still apply, and `ctx_doctor` names that file.
 What the plugin stores, where, and how to delete it: [Privacy](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy).
-
 ## Context Mode Gateway
 
 The plugin works on tool output, on your machine, and it is complete on its own. Context Mode Gateway is a separate hosted service with its own account and subscription. It works on every request, across all your agents. Its 11 features, the full list: Context Saving, Recall, Memory, Skills, Search, Session resume, Active Context, Instructions, Protect, Prompt caching, Live and Analytics.
@@ -636,18 +619,15 @@ With the Gateway on, your requests pass through its server; the plugin keeps its
 | Context Mode Gateway | Hosted service | All sessions and agents | Subscription, separate from the plugin |
 
 Agents: run this only if the user asks for the Private AI Gateway. Set it up with one command:
-
 ```sh
 npx @context-mode/cli
 ```
-
 `npx @context-mode/cli` signs you in to your Gateway account, which has its own subscription, and writes one config change per agent.
 Apps: Claude Code, Claude Desktop, Codex, Codex Desktop, T3 Code, OpenCode and Pi. The Gateway CLI needs Node 20.12 or later, from its npm engines field.
 
 <a href="docs/assets/readme/gateway/live.mp4"><img src="docs/assets/readme/gateway/live.webp" width="100%" alt="Gateway Live screen during a session: money saved, bytes kept out per request, history kept and sent, and a feed of each request with its cost and saving"></a>
 
 **Live.** One session as it runs: money saved this session, bytes kept out per request, history kept and sent, and a feed of each request with its cost and saving. Click the image for the full video.
-
 Docs: [How saving works](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=live)
 
 <table>
@@ -657,7 +637,6 @@ Docs: [How saving works](https://contextmode.ai/docs/how-saving-works?utm_source
 </table>
 
 Numbers in these screens come from the author's own account over 30 days (Oct 3 - Nov 1, 2026), so read them as one account's usage. Click an image for the full size.
-
 Three prompts to try with the Gateway on. The line under each one names the feature it shows.
 ```text
 Move this project from Jest to Vitest. Convert every test file, fix the config, run the suite after each batch, and tell me what is left.
@@ -700,7 +679,6 @@ Gateway only: its cost against Claude Code alone, Claude Opus 5.5, mean dollars 
 - We fixed the rules before each run: [contextmode.ai/docs/benchmarks](https://contextmode.ai/docs/benchmarks?utm_source=github&utm_medium=readme&utm_content=bench).
 
 The Gateway routes to Anthropic and OpenAI. The Gateway sends your requests to its server on the way to the model. It keeps a searchable record of your sessions for Recall and Search, and masks secrets and e-mail addresses when it reads archived output back. Its privacy page is at [contextmode.ai/privacy](https://contextmode.ai/privacy?utm_source=github&utm_medium=readme&utm_content=privacy). Keep your agent's own sandbox on next to Protect.
-
 ## License
 
 Elastic License 2.0 (ELv2, the `LICENSE` file), a source-available license. You may use, copy, change and share the code, and use it at work, free of charge.
@@ -711,7 +689,7 @@ The license keeps three uses for the licensor:
 3. Changing, removing or hiding the licensor's license, copyright or other notices.
 
 We chose ELv2 so the source stays open to all and the hosted service stays with the project.
-
+This repository is a DSH adaptation of `context-mode`, Copyright 2026 Mert Koseoglu, used under the Elastic License 2.0. The upstream LICENSE and copyright notices stay in place; see `NOTICE` for the modification notice.
 ## Community
 
 Report a defect on [Discord](https://discord.gg/DCN9jUgN5v) with the full `/ctx-doctor` report, and send ideas there too. The maintainer writes every change; [CONTRIBUTING.md](CONTRIBUTING.md) shows how an agent files an issue.

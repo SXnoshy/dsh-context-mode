@@ -277,14 +277,14 @@ const OMP_EXTENSION = "./omp/index.js"; // ADR-0026 D-OMP-MANIFEST-1: OMP reads 
 const DSH_PATCH = "./cordis.patch.yml"; // DSH bundle patch: inserts the in-process row (name: ./dsh/index.js)
 const OPENCODE_MAIN = "./opencode/plugin.js"; // ADR-0023 (D-NI-OPENCODE-1): OpenCode imports the plugin by package name
 // D-OC2-SETUP-1: the OpenCode 2 loader resolves a package plugin through exports["./server"] (main alone finds no entry).
-const OPENCODE_EXPORTS = { ".": OPENCODE_MAIN, "./server": OPENCODE_MAIN };
+const OPENCODE_EXPORTS = { ".": OPENCODE_MAIN, "./locale/*": "./locale/*", "./server": OPENCODE_MAIN };
 const CLI_BUNDLE = "cli.mjs";
 const NODE_ENGINE = ">=" + NODE_MIN; // D1, the runtime check constant (D-PKG-META-1)
 
 // D1 "files = the release tree": every top-level name build.mjs writes, except package.json (npm always packs it).
 // build.mjs assertOutTree fails the build when the real tree and this list differ.
 export const OUT_FILES: readonly string[] = [
-  ".claude-plugin", CODEX_PLUGIN_DIR, ".github", OMP_PLUGIN_DIR, ZCODE_PLUGIN_DIR, CLI_BUNDLE, "codex", "copilot", "cordis.patch.yml", "dsh", "fixtures", "gemini-extension.json", HOOK_BUNDLE, HOOKS_DIR, "omp", "opencode", "pi",
+  ".claude-plugin", CODEX_PLUGIN_DIR, ".github", OMP_PLUGIN_DIR, ZCODE_PLUGIN_DIR, CLI_BUNDLE, "codex", "copilot", "cordis.patch.yml", "dsh", "fixtures", "gemini-extension.json", HOOK_BUNDLE, HOOKS_DIR, "locale", "omp", "opencode", "pi",
   "qwen-extension.json", "run.mjs", "search.mjs", SERVER_BUNDLE, "skills", RELEASE_SUMS_FILE, "README.md", "LICENSE", // D-NPM-README-1
 ].slice().sort();
 // D-RN-REPO-1: npm provenance rejects a publish (E422) unless repository.url names the source repo. This is the

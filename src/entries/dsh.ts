@@ -102,7 +102,7 @@ function notice(text: string, summary: string): DshMessage {
     id: randomUUID(),
     role: "user",
     content: [{ type: "text", text }],
-    source: { kind: "plugin:context-mode", form: "notice", summary: summaryOf(summary) },
+    source: { kind: "plugin:dsh-context-mode", form: "notice", summary: summaryOf(summary) },
   });
 }
 
@@ -163,7 +163,7 @@ function errorReply(err: unknown): ToolReply {
   return { text: err instanceof CtxError ? err.toLine() : INTERNAL_ERROR_LINE, isError: true, sandboxBytes: 0 };
 }
 
-export const name = "context-mode";
+export const name = "dsh-context-mode";
 export const inject = ["tools"];
 
 export function apply(ctx: DshContext): void {
@@ -288,7 +288,7 @@ export function apply(ctx: DshContext): void {
         const register = (): (() => void) => {
           const disposers = Object.values(SKILL_TEXTS).map((s) => skills.register({
             name: s.name, description: s.description, content: s.content,
-            source: "runtime", provider: "context-mode",
+            source: "runtime", provider: "dsh-context-mode",
             invocation: { modelInvocable: false, userInvocable: true },
           }));
           return () => { for (const dispose of disposers) dispose(); };

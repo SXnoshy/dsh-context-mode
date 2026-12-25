@@ -311,6 +311,14 @@ function copyDshPatch(outDir) {
   copyFileSync(src, path.join(outDir, "cordis.patch.yml"));
 }
 
+// DSH reads locale/<lang>.json for the installed plugin's display title and description.
+function copyLocale(outDir) {
+  const src = path.join(REPO_ROOT, "locale");
+  const dest = path.join(outDir, "locale");
+  mkdirSync(dest, { recursive: true });
+  for (const name of readdirSync(src)) if (name.endsWith(".json")) copyFileSync(path.join(src, name), path.join(dest, name));
+}
+
 function copySkills(outDir) {
   for (const [id, dir] of SKILL_TARGETS) {
     const row = getAdapter(id);
@@ -345,6 +353,7 @@ async function main(outDir, sha, version) {
   copyFixture(outDir); // §2.2 step 5
   copySkills(outDir); // §2.2 step 6
   copyDshPatch(outDir); // DSH bundle patch: dsh.bundle.patch points at ./cordis.patch.yml
+  copyLocale(outDir); // DSH display title/description (locale/zh.json, locale/en.json)
   copyPackageDocs(outDir, version); // D-NPM-README-1, D-NPM-README-2
   writeHashes(outDir); // §2.2 step 8: last, so SHA256SUMS covers the full tree
   assertOutTree(outDir); // read-only check of the finished tree (ADR-0019 D1)

@@ -1798,7 +1798,7 @@ describe("ADR-0020 plugins", () => {
     const listener = (f, event) => f.listeners.get(event)[0].fn;
 
     test("exports the Cordis plugin shape and registers 9 ctx_* tools with DSH-subset schemas", () => {
-      assert.equal(dshEntry.name, "context-mode");
+      assert.equal(dshEntry.name, "dsh-context-mode");
       assert.deepEqual(dshEntry.inject, ["tools"]);
       assert.equal(typeof dshEntry.apply, "function");
       assert.equal(dshEntry.default.apply, dshEntry.apply);
@@ -1881,7 +1881,7 @@ describe("ADR-0020 plugins", () => {
       assert.deepEqual(f.skills.map((s) => s.name).sort(), ["ctx-doctor", "ctx-stats", "ctx-upgrade"]);
       for (const skill of f.skills) {
         assert.equal(skill.source, "runtime");
-        assert.equal(skill.provider, "context-mode");
+        assert.equal(skill.provider, "dsh-context-mode");
         assert.deepEqual(skill.invocation, { modelInvocable: false, userInvocable: true });
         assert.ok(skill.content.includes("ctx_"), skill.name);
       }
@@ -1902,7 +1902,7 @@ describe("ADR-0020 plugins", () => {
       }, async () => ({ kind: "enter", messages: [] }));
       assert.equal(decision.kind, "enter");
       assert.equal(decision.messages.length, 1);
-      assert.equal(decision.messages[0].source.kind, "plugin:context-mode");
+      assert.equal(decision.messages[0].source.kind, "plugin:dsh-context-mode");
       assert.equal(decision.messages[0].source.form, "notice");
       assert.ok(decision.messages[0].content[0].text.includes("ctx_resume"));
       assert.ok(Object.isFrozen(decision.messages[0]));

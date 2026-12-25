@@ -1,5 +1,5 @@
 # DeepSeek Harness (DSH) bundle patch: one in-process Cordis plugin row.
 # `name` is anchored to this file's directory (the package root), so ./dsh/index.js is the built plugin entry.
 - insert:
-    - id: context-mode
+    - id: dsh-context-mode
       name: ./dsh/index.js

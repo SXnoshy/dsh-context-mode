@@ -489,7 +489,7 @@ describe("ADR-0018 build: manifests", () => {
   // name, version, bin, type, engines, files and pi (Pi reads "pi".extensions from the package dir); no dependencies,
   // no scripts, no private.
   const D1_FILES = [
-    ".claude-plugin", ".codex-plugin", ".github", ".omp-plugin", ".zcode-plugin", "LICENSE", "README.md", "SHA256SUMS", "cli.mjs", "codex", "copilot", "cordis.patch.yml", "dsh", "fixtures", "gemini-extension.json", "hook.mjs", "hooks",
+    ".claude-plugin", ".codex-plugin", ".github", ".omp-plugin", ".zcode-plugin", "LICENSE", "README.md", "SHA256SUMS", "cli.mjs", "codex", "copilot", "cordis.patch.yml", "dsh", "fixtures", "gemini-extension.json", "hook.mjs", "hooks", "locale",
     "omp", "opencode", "pi", "qwen-extension.json", "run.mjs", "search.mjs", "server.mjs", "skills",
   ];
   test("package.json is the D1 npm shape: name, version, bin, type, engines, files, pi (extensions, skills)", (t) => {
@@ -499,7 +499,7 @@ describe("ADR-0018 build: manifests", () => {
       ...META,
       bin: { "context-mode": "cli.mjs" },
       engines: { node: ">=24.15.0" },
-      exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, // D-OC2-SETUP-1: the OpenCode 2 loader reads exports["./server"]
+      exports: { ".": "./opencode/plugin.js", "./locale/*": "./locale/*", "./server": "./opencode/plugin.js" }, // D-OC2-SETUP-1: the OpenCode 2 loader reads exports["./server"]
       files: D1_FILES,
       main: "./opencode/plugin.js", // ADR-0023 D-NI-OPENCODE-1
       name: "context-mode",
@@ -517,7 +517,7 @@ describe("ADR-0018 build: manifests", () => {
     const ok = {
       ...META,
       name: "context-mode", version: "2.0.0", type: "module", bin: { "context-mode": "cli.mjs" }, engines: { node: ">=24.15.0" },
-      files: D1_FILES, main: "./opencode/plugin.js", exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, pi: { extensions: ["./pi/index.js"], skills: ["./pi/skills"] },
+      files: D1_FILES, main: "./opencode/plugin.js", exports: { ".": "./opencode/plugin.js", "./locale/*": "./locale/*", "./server": "./opencode/plugin.js" }, pi: { extensions: ["./pi/index.js"], skills: ["./pi/skills"] },
       omp: { extensions: ["./omp/index.js"] },
       dsh: { bundle: { patch: "./cordis.patch.yml" } },
       repository: { type: "git", url: "git+https://github.com/mksglu/context-mode.git" },
@@ -906,7 +906,7 @@ describe("ADR-0019 build: npm package", () => {
       license: DEV.license,
       bin: { "context-mode": "cli.mjs" },
       engines: { node: ">=24.15.0" },
-      exports: { ".": "./opencode/plugin.js", "./server": "./opencode/plugin.js" }, // D-OC2-SETUP-1: the OpenCode 2 loader reads exports["./server"]
+      exports: { ".": "./opencode/plugin.js", "./locale/*": "./locale/*", "./server": "./opencode/plugin.js" }, // D-OC2-SETUP-1: the OpenCode 2 loader reads exports["./server"]
       files: top,
       main: "./opencode/plugin.js", // ADR-0023 D-NI-OPENCODE-1: OpenCode imports the plugin by package name
       name: "context-mode",

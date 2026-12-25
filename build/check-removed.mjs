@@ -114,6 +114,7 @@ const ALLOWED_DIRS = [
   "tests/_lib/", "tests/fixtures/", "tests/e2e/", "tests/ops/", "e2e/", "build/", "bench/",
   "docs/architecture/", "docs/install/",
   "docs/assets/readme/", // README figures and their sources (D-README-THESIS-1)
+  "locale/", // DSH plugin display metadata (locale/zh.json, locale/en.json)
   "scripts/release/",
   ".github/",
   ".claude-plugin/", ".codex-plugin/", ".agents/plugins/",
@@ -137,6 +138,7 @@ const ALLOWED_FILES = [
   "README.md", "CONTRIBUTING.md", "LICENSE", "stats.json",
   "install.md", // D-INSTALL-GUARD-1: the agent install file. Not an instruction file (no agent loads it), so GS5 holds.
   "cordis.patch.yml", // ADR-0028: the DSH bundle patch at the package root (package.json dsh.bundle.patch).
+  "NOTICE", // Upstream attribution for the DSH adaptation (ELv2 notice retention).
   "package.json", "tsconfig.json", ".gitignore", ".gitattributes",
   ...MAIN_TREE_FILES,
 ];

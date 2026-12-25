@@ -24,7 +24,7 @@
    - Registers the 3 command skills as DSH runtime skills (`modelInvocable: false`, `userInvocable: true`), so `/ctx-doctor`, `/ctx-stats` and `/ctx-upgrade` work in the DSH input.
    - Maps `agent/created` -> `SessionStart`, `agent/pre-step` user messages -> `UserPromptSubmit` (notices appended to `decision.messages` with `source.kind: "plugin:context-mode"`), `tools/pre-execute` -> `PreToolUse` (deny on exit 2), `tools/post-execute` -> `PostToolUse` (replace content on stdout), `session/event` `compaction/end` -> `PreCompact`.
    - Closes the store handles it opened on dispose.
-3. **Package manifest.** `package.json` gets `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }`. The release build copies `cordis.patch.yml` and `dsh/index.js` and lists both in `files`.
+3. **Package manifest.** `package.json` gets `"dsh": { "bundle": { "patch": "./cordis.patch.yml" } }`. The release build copies `cordis.patch.yml`, `dsh/index.js` and `locale/zh.json` / `locale/en.json` and lists them in `files`. DSH reads the locale files for the installed plugin title (`dsh-context-mode`) and localized description, Chinese first with English fallback.
 4. **Native install, update and remove are DSH's own verbs.**
    - Install: `dsh plugin --profile web add context-mode`.
    - Update: `dsh plugin --profile web update context-mode`.

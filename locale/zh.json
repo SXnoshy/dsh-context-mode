@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "dsh-context-mode",
+    "description": "为 DeepSeek Harness（DSH）适配的 context-mode 插件：自动压缩工具输出、FTS5 检索、会话续接，内置 9 个 ctx_* 工具和 3 个命令技能。"
+  }
+}

@@ -25,7 +25,7 @@ Check: `context-mode doctor`, or inside DSH call the `ctx_doctor` tool, or run `
 
 DSH reads the bundle from the active profile. The default profile is `web`; set `DSH_PROFILE` to use another profile, and `DSH_HOME` when DSH keeps its home outside `~/.dsh`.
 
-The package ships `cordis.patch.yml` and `dsh/index.js`. DSH adds the bundle row to the profile, so the plugin loads with the profile and registers the nine `ctx_*` tools, the hooks and the three command skills. Restart DSH after the install.
+The package ships `cordis.patch.yml`, `dsh/index.js` and `locale/zh.json` / `locale/en.json`. DSH shows the installed plugin as `dsh-context-mode` (Chinese description first, English fallback). DSH adds the bundle row to the profile, so the plugin loads with the profile and registers the nine `ctx_*` tools, the hooks and the three command skills. Restart DSH after the install.
 
 Setup is the fallback and the repair for what the native step cannot do. It runs the same `dsh plugin --profile web add` with the package folder:
 
@@ -81,7 +81,7 @@ These come from how DSH works:
 
 ## Report a problem
 
-Run `context-mode doctor --agents dsh`, or call `ctx_doctor` inside DSH. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/mksglu/context-mode/issues/new?template=bug.yml) and paste the report.
+Run `context-mode doctor --agents dsh`, or call `ctx_doctor` inside DSH. A failed check prints a `gh issue create` command and a report file under `~/.context-mode/reports/`. Open the [v2 bug form](https://github.com/SXnoshy/dsh-context-mode/issues/new?template=bug.yml) and paste the report.
 
 ## Verified
 
@@ -89,10 +89,10 @@ Run on macOS (x86_64) with the DSH 0.3.0-rc.3 runtime bundled in DSH NEXT 2.0.29
 
 | Command | DSH version | Date | Result |
 |---|---|---|---|
-| `dsh plugin --profile web add <package folder>` | 0.3.0-rc.3 | 2026-12-24 | Pass: profile lists `context-mode` in dependencies and bundles |
-| `dsh --profile web --dump-config` | 0.3.0-rc.3 | 2026-12-24 | Pass: the `context-mode` row loads `./dsh/index.js` |
+| `dsh plugin --profile web add <release tarball>` | 0.3.0-rc.3 | 2026-12-25 | Pass: profile lists `context-mode` in dependencies and bundles; DSH metadata title is `dsh-context-mode` with Chinese and English descriptions |
+| `dsh --profile web --dump-config` | 0.3.0-rc.3 | 2026-12-25 | Pass: the `dsh-context-mode` row loads `./dsh/index.js` |
 | `dsh plugin --profile web remove context-mode` | 0.3.0-rc.3 | 2026-12-24 | Pass: dependency and bundle row removed; `--dump-config` no longer lists `context-mode` |
 
-The built `dsh/index.js` also loaded in Node against DSH 0.3.0-rc.3's own `assertToolDefinition` and `assertSupportedJsonSchema`: all nine `ctx_*` tools and their output schemas passed, and the plugin registered the instructions section, the three runtime skills and the five global listeners.
+The built `dsh/index.js` also loaded in Node against DSH 0.3.0-rc.3's own `assertToolDefinition` and `assertSupportedJsonSchema`: all nine `ctx_*` tools and their output schemas passed, and the plugin registered the instructions section, the three runtime skills and the five global listeners. With `profileContext = { name: "desktop", home: "~/.dsh" }`, the plugin sets `DSH_PROFILE=desktop` and `checkHostConfig` D3 passes against `profiles/desktop/package.json`.
 
 Evidence: [ADR-0028](../architecture/adr/0028-dsh-host.md), [DEVIATIONS](../architecture/modules/DEVIATIONS.md).
